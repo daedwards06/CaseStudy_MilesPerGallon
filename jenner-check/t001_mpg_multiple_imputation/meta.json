@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_mpg_multiple_imputation",
+  "source_file": "Case_Study2_original.sas",
+  "source_blob_sha": "dc0ac24fd433417030a27d299921f338251d4047",
+  "source_commit": "ada8514ffd76a5f3edf50e97b9ca91c63273a460",
+  "notes": "Listwise PROC REG, PROC MI (pattern + imputation), per-imputation PROC REG and PROC MIANALYZE as written; the 38 rows of Data/car_mpg_data.csv are inlined as datalines in place of PROC IMPORT, and the stray 'SAS Code' line and SAS Studio %web_ macro calls are omitted."
+}

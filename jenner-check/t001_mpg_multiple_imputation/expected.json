@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T07:00:00Z",
+  "_captured_run_id": "r_674806bb2ebe4392b6afefc6f92caa8a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CARMPG has 38 observations and 8 variables.",
+    "NOTE: PROCEDURE MIANALYZE used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

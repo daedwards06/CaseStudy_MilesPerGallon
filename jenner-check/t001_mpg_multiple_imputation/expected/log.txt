@@ -1,0 +1,75 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* Source: Case_Study2_original.sas (Litewise Deletion onward); data loading replaced by inline rows */
+4          /* Import Data: the 38 rows of Data/car_mpg_data.csv, inlined so the script runs without a file */
+5          DATA CarMPG;
+6            INFILE DATALINES DLM="," DSD TRUNCOVER;
+7            INPUT Auto :$25. MPG CYLINDERS SIZE HP WEIGHT ACCEL ENG_TYPE;
+8          DATALINES;
+47         ;
+48         RUN;
+
+NOTE: The data set WORK.CARMPG has 38 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         /*Litewise Deletion*/
+51         PROC REG DATA=CarMPG;
+52         MODEL MPG = CYLINDERS SIZE HP WEIGHT ACCEL;
+53         RUN;
+54
+55         /* Missing Data Pattern*/
+56         ODS SELECT MISSPATTERN;
+57         PROC MI DATA=CarMPG NIMPUTE=0;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58         var  MPG CYLINDERS SIZE HP WEIGHT ACCEL;
+59         RUN;
+NOTE: PROCEDURE MI used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         /*Create Imputed Data*/
+62         PROC MI DATA=CarMPG Out= MpgOUT seed=3599;
+63         var  MPG CYLINDERS SIZE HP WEIGHT ACCEL;
+64         RUN;
+NOTE: The EM algorithm (MLE) converges in 14 iterations.
+NOTE: The EM algorithm (posterior mode) converges in 9 iterations.
+NOTE: The data set WORK.MPGOUT has 950 observations and 9 variables.
+NOTE: PROCEDURE MI used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+65
+66         /*Analysis of Imputed Data*/
+67         PROC REG DATA=MpgOUT outest=outreg covout;
+68         MODEL MPG = CYLINDERS SIZE HP WEIGHT ACCEL;
+69         by _Imputation_;
+70         RUN;
+71
+72         /*Combine all imputed datasets*/
+73         PROC  MIANALYZE data=outreg;
+NOTE: The data set WORK.OUTREG has 21 observations and 13 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74         MODELEFFECTS CYLINDERS SIZE HP WEIGHT ACCEL Intercept;
+75         run;
+NOTE: PROCEDURE MIANALYZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
